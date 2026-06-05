@@ -45,3 +45,12 @@ export interface Weather {
   daily: DailyForecast[];
   hourly: HourlyPoint[];
 }
+
+/** Average temperature for one calendar month, computed from recent years. */
+export interface MonthlyAverage {
+  month: number; // 1-12
+  label: string; // "Jan"
+  tempMean: number;
+  tempMax: number; // average daily high that month
+  tempMin: number; // average daily low that month
+}

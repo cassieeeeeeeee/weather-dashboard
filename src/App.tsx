@@ -3,6 +3,7 @@ import { SearchBar } from './components/SearchBar';
 import { CurrentConditions } from './components/CurrentConditions';
 import { Forecast } from './components/Forecast';
 import { HourlyChart } from './components/HourlyChart';
+import { MonthlyAverages } from './components/MonthlyAverages';
 import { StateMessage } from './components/StateMessage';
 import { useWeather } from './hooks/useWeather';
 import type { Location, Unit } from './types';
@@ -35,7 +36,7 @@ export default function App() {
           <StateMessage
             icon="🔎"
             title="Search for a city"
-            detail="Find current conditions, a 7-day forecast, and a 24-hour temperature trend for any city in the world."
+            detail="Find current conditions, a 7-day forecast, a 24-hour temperature trend, and yearly climate averages for any city in the world."
           />
         )}
 
@@ -59,6 +60,7 @@ export default function App() {
             <CurrentConditions location={location} current={weather.current} unit={unit} />
             <Forecast days={weather.daily} />
             <HourlyChart hourly={weather.hourly} unit={unit} />
+            <MonthlyAverages location={location} unit={unit} />
           </>
         )}
       </main>
