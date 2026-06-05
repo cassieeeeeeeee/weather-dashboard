@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { searchCities } from '../api/openMeteo';
 import { useDebounce } from '../hooks/useDebounce';
+import { formatLocationName, formatRegion } from '../format';
 import type { Location } from '../types';
 import styles from './SearchBar.module.css';
 
@@ -9,14 +10,6 @@ interface SearchBarProps {
 }
 
 type Status = 'idle' | 'loading' | 'error' | 'done';
-
-function regionOf(loc: Location): string {
-  return [loc.admin1, loc.country].filter(Boolean).join(', ');
-}
-
-function fullName(loc: Location): string {
-  return [loc.name, loc.admin1, loc.country].filter(Boolean).join(', ');
-}
 
 export function SearchBar({ onSelect }: SearchBarProps) {
   const [query, setQuery] = useState('');
@@ -73,7 +66,7 @@ export function SearchBar({ onSelect }: SearchBarProps) {
 
   function choose(location: Location) {
     onSelect(location);
-    setQuery(fullName(location));
+    setQuery(formatLocationName(location));
     setOpen(false);
     setResults([]);
     setHighlight(-1);
@@ -143,9 +136,7 @@ export function SearchBar({ onSelect }: SearchBarProps) {
 
       {showDropdown && (
         <ul className={styles.dropdown} id={listboxId} role="listbox" aria-label="City results">
-          {status === 'loading' && (
-            <li className={styles.message}>Searching…</li>
-          )}
+          {status === 'loading' && <li className={styles.message}>Searching…</li>}
           {status === 'error' && (
             <li className={styles.messageError}>
               Couldn’t reach the search service. Please try again.
@@ -168,7 +159,7 @@ export function SearchBar({ onSelect }: SearchBarProps) {
               }}
             >
               <span className={styles.optionName}>{loc.name}</span>
-              <span className={styles.optionMeta}>{regionOf(loc)}</span>
+              <span className={styles.optionMeta}>{formatRegion(loc)}</span>
             </li>
           ))}
         </ul>

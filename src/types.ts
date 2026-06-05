@@ -17,6 +17,7 @@ export type Unit = 'celsius' | 'fahrenheit';
 /** Current conditions for a location. */
 export interface CurrentWeather {
   temperature: number;
+  apparentTemperature: number; // "feels like"
   weatherCode: number;
   windSpeed: number;
   humidity: number;

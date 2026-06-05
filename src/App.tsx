@@ -1,10 +1,20 @@
 import { useState } from 'react';
 import { SearchBar } from './components/SearchBar';
-import type { Location } from './types';
+import { CurrentConditions } from './components/CurrentConditions';
+import { Forecast } from './components/Forecast';
+import { StateMessage } from './components/StateMessage';
+import { useWeather } from './hooks/useWeather';
+import type { Location, Unit } from './types';
 import styles from './App.module.css';
 
 export default function App() {
   const [location, setLocation] = useState<Location | null>(null);
+  const [unit] = useState<Unit>('fahrenheit');
+  const { weather, status, error } = useWeather(location, unit);
+
+  function retry() {
+    if (location) setLocation({ ...location }); // new identity -> re-fetch
+  }
 
   return (
     <div className={styles.app}>
@@ -20,14 +30,34 @@ export default function App() {
       <main className={styles.main}>
         <SearchBar onSelect={setLocation} />
 
-        {location ? (
-          <p className={styles.placeholder}>
-            Selected: <strong>{location.name}</strong>
-            {location.admin1 ? `, ${location.admin1}` : ''}, {location.country} (
-            {location.latitude.toFixed(2)}, {location.longitude.toFixed(2)})
-          </p>
-        ) : (
-          <p className={styles.placeholder}>Search for a city to see its weather.</p>
+        {!location && (
+          <StateMessage
+            icon="🔎"
+            title="Search for a city"
+            detail="Find current conditions, a 7-day forecast, and a 24-hour temperature trend for any city in the world."
+          />
+        )}
+
+        {location && status === 'loading' && (
+          <StateMessage spinner title={`Loading weather for ${location.name}…`} />
+        )}
+
+        {location && status === 'error' && (
+          <StateMessage
+            tone="error"
+            icon="⚠️"
+            title="Couldn’t load the forecast"
+            detail={error ?? 'Please check your connection and try again.'}
+            actionLabel="Try again"
+            onAction={retry}
+          />
+        )}
+
+        {location && status === 'success' && weather && (
+          <>
+            <CurrentConditions location={location} current={weather.current} unit={unit} />
+            <Forecast days={weather.daily} />
+          </>
         )}
       </main>
     </div>

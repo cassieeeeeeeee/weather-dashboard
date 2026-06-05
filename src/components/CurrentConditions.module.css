@@ -1,0 +1,71 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-5);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.place {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.condition {
+  margin-top: var(--space-1);
+  color: var(--text-muted);
+}
+
+.icon {
+  font-size: 3.25rem;
+  line-height: 1;
+}
+
+.temp {
+  margin-top: var(--space-3);
+  font-size: clamp(3.25rem, 12vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.unit {
+  margin-left: 0.15em;
+  font-size: 0.4em;
+  font-weight: 600;
+  color: var(--text-muted);
+  vertical-align: super;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.stat dt {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.stat dd {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}

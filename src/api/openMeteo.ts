@@ -30,6 +30,7 @@ interface ForecastResponse {
   current: {
     time: string;
     temperature_2m: number;
+    apparent_temperature: number;
     weather_code: number;
     wind_speed_10m: number;
     relative_humidity_2m: number;
@@ -101,7 +102,8 @@ export async function fetchWeather(
   const params = new URLSearchParams({
     latitude: String(location.latitude),
     longitude: String(location.longitude),
-    current: 'temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m,is_day',
+    current:
+      'temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m,is_day',
     hourly: 'temperature_2m,precipitation_probability',
     daily: 'weather_code,temperature_2m_max,temperature_2m_min',
     temperature_unit: unit,
@@ -114,6 +116,7 @@ export async function fetchWeather(
 
   const current: CurrentWeather = {
     temperature: data.current.temperature_2m,
+    apparentTemperature: data.current.apparent_temperature,
     weatherCode: data.current.weather_code,
     windSpeed: data.current.wind_speed_10m,
     humidity: data.current.relative_humidity_2m,
