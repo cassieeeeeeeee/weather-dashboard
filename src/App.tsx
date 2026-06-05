@@ -1,6 +1,11 @@
+import { useState } from 'react';
+import { SearchBar } from './components/SearchBar';
+import type { Location } from './types';
 import styles from './App.module.css';
 
 export default function App() {
+  const [location, setLocation] = useState<Location | null>(null);
+
   return (
     <div className={styles.app}>
       <header className={styles.header}>
@@ -13,7 +18,17 @@ export default function App() {
       </header>
 
       <main className={styles.main}>
-        {/* Search, current conditions, forecast, and chart land here next. */}
+        <SearchBar onSelect={setLocation} />
+
+        {location ? (
+          <p className={styles.placeholder}>
+            Selected: <strong>{location.name}</strong>
+            {location.admin1 ? `, ${location.admin1}` : ''}, {location.country} (
+            {location.latitude.toFixed(2)}, {location.longitude.toFixed(2)})
+          </p>
+        ) : (
+          <p className={styles.placeholder}>Search for a city to see its weather.</p>
+        )}
       </main>
     </div>
   );
