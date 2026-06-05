@@ -1,21 +1,32 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { SearchBar } from './components/SearchBar';
 import { CurrentConditions } from './components/CurrentConditions';
 import { Forecast } from './components/Forecast';
-import { HourlyChart } from './components/HourlyChart';
-import { MonthlyAverages } from './components/MonthlyAverages';
 import { SavedLocations } from './components/SavedLocations';
 import { UnitToggle } from './components/UnitToggle';
+import { ThemeToggle } from './components/ThemeToggle';
 import { StateMessage } from './components/StateMessage';
 import { useWeather } from './hooks/useWeather';
 import { useLocalStorage } from './hooks/useLocalStorage';
+import { useTheme } from './hooks/useTheme';
 import type { Location, Unit } from './types';
 import styles from './App.module.css';
+
+// The charts pull in Recharts (~400 kB). Load them on demand so the initial
+// bundle — search box + states — stays small; the chunk arrives the first time
+// a city is selected, then is cached.
+const HourlyChart = lazy(() =>
+  import('./components/HourlyChart').then((m) => ({ default: m.HourlyChart })),
+);
+const MonthlyAverages = lazy(() =>
+  import('./components/MonthlyAverages').then((m) => ({ default: m.MonthlyAverages })),
+);
 
 export default function App() {
   const [location, setLocation] = useState<Location | null>(null);
   const [unit, setUnit] = useLocalStorage<Unit>('weather:unit', 'fahrenheit');
   const [saved, setSaved] = useLocalStorage<Location[]>('weather:saved', []);
+  const { theme, toggle: toggleTheme } = useTheme();
   const { weather, status, error } = useWeather(location, unit);
 
   const isSaved = location != null && saved.some((s) => s.id === location.id);
@@ -58,7 +69,8 @@ export default function App() {
             onSelect={setLocation}
             onRemove={removeSaved}
           />
-          <div className={styles.unitSlot}>
+          <div className={styles.controls}>
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
             <UnitToggle unit={unit} onChange={setUnit} />
           </div>
         </div>
@@ -96,8 +108,12 @@ export default function App() {
               onToggleSave={toggleSave}
             />
             <Forecast days={weather.daily} />
-            <HourlyChart hourly={weather.hourly} unit={unit} />
-            <MonthlyAverages location={location} unit={unit} />
+            <Suspense fallback={<div className={styles.chartFallback} />}>
+              <HourlyChart hourly={weather.hourly} unit={unit} />
+            </Suspense>
+            <Suspense fallback={<div className={styles.chartFallback} />}>
+              <MonthlyAverages location={location} unit={unit} />
+            </Suspense>
           </>
         )}
       </main>

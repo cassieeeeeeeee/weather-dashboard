@@ -37,28 +37,30 @@
   --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
   --shadow-lg: 0 18px 40px -12px rgba(15, 23, 42, 0.22);
 
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0b1220;
-    --bg-accent: #111c33;
-    --surface: #151d2e;
-    --surface-2: #1b2436;
-    --border: #2a3550;
-    --text: #e8eef9;
-    --text-muted: #9aa8c0;
-    --accent: #60a5fa;
-    --accent-strong: #93c5fd;
-    --accent-soft: rgba(96, 165, 250, 0.14);
-    --danger: #f87171;
-    --danger-soft: rgba(248, 113, 113, 0.14);
+/* Dark palette. The theme is resolved to an explicit data-theme on <html> by a
+   tiny inline script in index.html (no flash) and by useTheme at runtime. */
+:root[data-theme='dark'] {
+  --bg: #0b1220;
+  --bg-accent: #111c33;
+  --surface: #151d2e;
+  --surface-2: #1b2436;
+  --border: #2a3550;
+  --text: #e8eef9;
+  --text-muted: #9aa8c0;
+  --accent: #60a5fa;
+  --accent-strong: #93c5fd;
+  --accent-soft: rgba(96, 165, 250, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
 
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
-    --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.6);
-  }
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.6);
+
+  color-scheme: dark;
 }
 
 /* reset */
