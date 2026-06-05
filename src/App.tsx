@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { SearchBar } from './components/SearchBar';
 import { CurrentConditions } from './components/CurrentConditions';
 import { Forecast } from './components/Forecast';
+import { HourlyChart } from './components/HourlyChart';
 import { StateMessage } from './components/StateMessage';
 import { useWeather } from './hooks/useWeather';
 import type { Location, Unit } from './types';
@@ -57,6 +58,7 @@ export default function App() {
           <>
             <CurrentConditions location={location} current={weather.current} unit={unit} />
             <Forecast days={weather.daily} />
+            <HourlyChart hourly={weather.hourly} unit={unit} />
           </>
         )}
       </main>
