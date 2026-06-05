@@ -1,0 +1,27 @@
+.toggle {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.option {
+  padding: var(--space-1) var(--space-4);
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.option:hover {
+  color: var(--text);
+}
+
+.on,
+.on:hover {
+  color: #fff;
+  background: var(--accent);
+}
