@@ -2,10 +2,6 @@
 
 Search any city and get its current weather, a 7-day forecast, an hourly temperature chart, and average temperatures by month. Built with React and TypeScript on top of the free Open-Meteo API (no API key required).
 
-Live demo: <!-- add Vercel URL here --> _(deploying)_
-
-<!-- screenshot goes here once it's live: docs/screenshot.png -->
-
 ## Features
 
 - City search with autocomplete. It's debounced so it isn't firing a request on every keystroke, and you can move through the results with the keyboard.
